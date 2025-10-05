@@ -1,0 +1,396 @@
+.uv-index {
+  color: white;
+  height: fit-content;
+}
+
+.uv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.uv-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.uv-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 15px;
+  border-radius: 25px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  min-width: 100px;
+}
+
+.uv-badge.loading {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.uv-icon {
+  width: 20px;
+  height: 20px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.uv-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.uv-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.uv-value {
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  line-height: 1;
+}
+
+.uv-level {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: capitalize;
+  font-weight: 500;
+}
+
+.uv-description {
+  margin-bottom: 25px;
+}
+
+.uv-description p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.4;
+}
+
+.uv-scale {
+  margin-bottom: 25px;
+}
+
+.uv-scale h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 15px 0;
+  color: white;
+}
+
+.scale-bars {
+  display: flex;
+  gap: 2px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px;
+}
+
+.scale-bar {
+  flex: 1;
+  padding: 10px 5px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+  opacity: 0.6;
+}
+
+.scale-bar.active {
+  opacity: 1;
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.scale-range {
+  display: block;
+  font-size: 11px;
+  font-weight: bold;
+  color: rgba(0, 0, 0, 0.8);
+  margin-bottom: 2px;
+}
+
+.scale-level {
+  display: block;
+  font-size: 9px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.protection-advice {
+  margin-bottom: 25px;
+}
+
+.advice-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.advice-icon {
+  font-size: 20px;
+}
+
+.advice-header h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: white;
+}
+
+.advice-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.advice-list li {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 8px;
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.4;
+}
+
+.advice-list li::before {
+  content: '•';
+  color: rgba(255, 255, 255, 0.6);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+.sun-times {
+  margin-bottom: 20px;
+}
+
+.sun-times h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 15px 0;
+  color: white;
+}
+
+.sun-times-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.sun-time-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.sun-time-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.sun-time-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.sun-time-icon.sunrise {
+  color: #FFA500;
+}
+
+.sun-time-icon.sunset {
+  color: #FF6347;
+}
+
+.sun-time-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sun-time-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.sun-time-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+.sun-time-value {
+  font-size: 14px;
+  color: white;
+  font-weight: 600;
+}
+
+.uv-footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.last-updated {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.last-updated svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Loading States */
+.uv-loading {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.loading-placeholder {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.loading-placeholder.large {
+  height: 80px;
+  width: 100%;
+}
+
+.loading-placeholder.medium {
+  height: 40px;
+  width: 70%;
+}
+
+.uv-badge .loading-placeholder {
+  width: 60px;
+  height: 20px;
+  border-radius: 10px;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .uv-header {
+    margin-bottom: 15px;
+  }
+  
+  .uv-header h3 {
+    font-size: 16px;
+  }
+  
+  .uv-badge {
+    padding: 6px 12px;
+    gap: 8px;
+  }
+  
+  .uv-value {
+    font-size: 14px;
+  }
+  
+  .uv-level {
+    font-size: 10px;
+  }
+  
+  .uv-description p {
+    font-size: 13px;
+  }
+  
+  .scale-bars {
+    gap: 1px;
+  }
+  
+  .scale-bar {
+    padding: 8px 3px;
+  }
+  
+  .scale-range {
+    font-size: 10px;
+  }
+  
+  .scale-level {
+    font-size: 8px;
+  }
+  
+  .advice-list li {
+    font-size: 13px;
+  }
+  
+  .sun-times-grid {
+    gap: 12px;
+  }
+  
+  .sun-time-item {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .uv-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .uv-badge {
+    align-self: flex-end;
+  }
+  
+  .scale-bars {
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .scale-bar {
+    padding: 8px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .sun-times-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .advice-header {
+    gap: 8px;
+  }
+  
+  .advice-icon {
+    font-size: 18px;
+  }
+  
+  .advice-header h4 {
+    font-size: 15px;
+  }
+}

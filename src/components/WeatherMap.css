@@ -1,0 +1,283 @@
+.weather-map {
+  color: white;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.map-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.map-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.map-control-btn {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.map-control-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+.map-control-btn.active {
+  background: rgba(74, 144, 226, 0.3);
+  color: white;
+  border-color: rgba(74, 144, 226, 0.5);
+}
+
+.map-control-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.interactive-map-wrapper {
+  flex: 1;
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.map-container {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(135deg, 
+    rgba(76, 175, 80, 0.3) 0%, 
+    rgba(139, 195, 74, 0.2) 25%, 
+    rgba(255, 235, 59, 0.1) 50%, 
+    rgba(255, 152, 0, 0.2) 75%, 
+    rgba(121, 85, 72, 0.3) 100%);
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.map-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.weather-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 15px;
+}
+
+.rain-layer {
+  background: radial-gradient(circle at 60% 45%, rgba(100, 150, 255, 0.4) 0%, transparent 50%),
+              radial-gradient(circle at 25% 70%, rgba(100, 150, 255, 0.3) 0%, transparent 40%);
+  animation: rainAnimation 8s ease-in-out infinite;
+}
+
+.cloud-layer {
+  background: radial-gradient(ellipse at 40% 30%, rgba(255, 255, 255, 0.2) 0%, transparent 60%),
+              radial-gradient(ellipse at 75% 60%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 40%);
+  animation: cloudDrift 12s linear infinite;
+}
+
+@keyframes rainAnimation {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes cloudDrift {
+  0% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  100% { transform: translateX(-10px); }
+}
+
+.map-content {
+  position: relative;
+  height: 100%;
+  padding: 20px;
+}
+
+.map-regions {
+  position: relative;
+  height: 100%;
+}
+
+.region {
+  position: absolute;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  padding: 5px 10px;
+}
+
+.telangana {
+  top: 20%;
+  left: 30%;
+  right: 20%;
+  bottom: 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.region-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.weather-marker {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.weather-marker:hover {
+  transform: scale(1.1);
+}
+
+.marker-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 5px;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.rain-marker {
+  background: linear-gradient(135deg, #64B5F6, #42A5F5);
+}
+
+.sunny-marker {
+  background: linear-gradient(135deg, #FFD54F, #FFC107);
+}
+
+.cloudy-marker {
+  background: linear-gradient(135deg, #90A4AE, #78909C);
+}
+
+.storm-marker {
+  background: linear-gradient(135deg, #5C6BC0, #3F51B5);
+}
+
+.marker-temp {
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.marker-city {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.map-legend {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  display: flex;
+  gap: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 8px 12px;
+  border-radius: 8px;
+  backdrop-filter: blur(5px);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.rain-color {
+  background: #64B5F6;
+}
+
+.cloud-color {
+  background: #90A4AE;
+}
+
+.sun-color {
+  background: #FFD54F;
+}
+
+@media (max-width: 768px) {
+  .weather-map {
+    height: 300px;
+  }
+  
+  .map-content {
+    padding: 15px;
+  }
+  
+  .weather-marker {
+    transform: scale(0.9);
+  }
+  
+  .marker-icon {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .marker-temp {
+    font-size: 11px;
+  }
+  
+  .marker-city {
+    font-size: 9px;
+  }
+  
+  .map-legend {
+    bottom: 10px;
+    right: 10px;
+    gap: 10px;
+  }
+}
